@@ -39,12 +39,18 @@ export async function updateEvent(id: string, { price, ...input }: UpdateEventIn
   }
 }
 
+/**
+ * Deletes an event only if nobody holds a confirmed booking for it (cancelled
+ * bookings are removed with it). The check and delete are one SQL statement.
+ */
 export async function deleteEvent(id: string) {
-  try {
-    await prisma.event.delete({ where: { id } });
-  } catch (err) {
-    translateWriteError(err);
-  }
+  const { count } = await prisma.event.deleteMany({
+    where: { id, bookings: { none: { status: 'confirmed' } } },
+  });
+  if (count === 1) return;
+  const exists = await prisma.event.count({ where: { id } });
+  if (exists) throw AppError.conflict('Event has confirmed bookings and cannot be deleted');
+  throw AppError.notFound('Event not found');
 }
 
 export function listUpcomingEvents() {

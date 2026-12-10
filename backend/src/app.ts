@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { authRouter } from './modules/auth/auth.routes';
 import { eventsRouter } from './modules/events/events.routes';
+import { bookingsRouter } from './modules/bookings/bookings.routes';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
 /** Builds the Express app without listening, so tests can drive it via Supertest. */
@@ -16,6 +17,7 @@ export function createApp() {
 
   app.use('/api/auth', authRouter);
   app.use('/api/events', eventsRouter);
+  app.use('/api/bookings', bookingsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
