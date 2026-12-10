@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { asyncHandler } from '../../lib/asyncHandler';
 import { requireAdmin, requireAuth } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
-import { createEventSchema, searchEventsSchema } from './events.schemas';
+import { createEventSchema, searchEventsSchema, updateEventSchema } from './events.schemas';
 import * as eventsService from './events.service';
 
 export const eventsRouter = Router();
@@ -31,5 +31,23 @@ eventsRouter.post(
   validate(createEventSchema),
   asyncHandler(async (req, res) => {
     res.status(201).json(await eventsService.createEvent(req.body));
+  }),
+);
+
+eventsRouter.put(
+  '/:id',
+  requireAdmin,
+  validate(updateEventSchema),
+  asyncHandler(async (req, res) => {
+    res.json(await eventsService.updateEvent(req.params.id, req.body));
+  }),
+);
+
+eventsRouter.delete(
+  '/:id',
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    await eventsService.deleteEvent(req.params.id);
+    res.status(204).end();
   }),
 );

@@ -19,6 +19,12 @@ export const createEventSchema = z.object({
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((body) => Object.keys(body).length > 0, 'Provide at least one field to update');
+
+export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
 /** Query strings arrive as text; blank values (e.g. an empty form field) mean "no filter". */
 const optionalQuery = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === '' ? undefined : v), schema.optional());

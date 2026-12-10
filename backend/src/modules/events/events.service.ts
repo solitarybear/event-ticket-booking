@@ -1,15 +1,24 @@
 import { Event, Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { AppError } from '../../lib/errors';
-import { CreateEventInput, SearchEventsInput } from './events.schemas';
+import { CreateEventInput, SearchEventsInput, UpdateEventInput } from './events.schemas';
 
 /** API shape: price in decimal units, cents stay internal. */
 export function toEventDto({ priceCents, ...event }: Event) {
   return { ...event, price: priceCents / 100 };
 }
 
-const isUniqueViolation = (err: unknown) =>
-  err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002';
+const hasPrismaCode = (err: unknown, code: string) =>
+  err instanceof Prisma.PrismaClientKnownRequestError && err.code === code;
+
+/** Maps database errors to domain errors: P2002 = unique code clash, P2025 = row not found. */
+function translateWriteError(err: unknown, code?: string): never {
+  if (hasPrismaCode(err, 'P2002')) throw AppError.conflict(`Event code ${code} already exists`);
+  if (hasPrismaCode(err, 'P2025')) throw AppError.notFound('Event not found');
+  throw err;
+}
+
+const toCents = (price?: number) => (price === undefined ? undefined : Math.round(price * 100));
 
 export async function createEvent({ price, ...input }: CreateEventInput) {
   try {
@@ -17,16 +26,30 @@ export async function createEvent({ price, ...input }: CreateEventInput) {
     const event = await prisma.event.create({ data: { ...input, priceCents: Math.round(price * 100) } });
     return toEventDto(event);
   } catch (err) {
-    if (isUniqueViolation(err)) throw AppError.conflict(`Event code ${input.code} already exists`);
-    throw err;
+    translateWriteError(err, input.code);
+  }
+}
+
+export async function updateEvent(id: string, { price, ...input }: UpdateEventInput) {
+  try {
+    const event = await prisma.event.update({ where: { id }, data: { ...input, priceCents: toCents(price) } });
+    return toEventDto(event);
+  } catch (err) {
+    translateWriteError(err, input.code);
+  }
+}
+
+export async function deleteEvent(id: string) {
+  try {
+    await prisma.event.delete({ where: { id } });
+  } catch (err) {
+    translateWriteError(err);
   }
 }
 
 export function listUpcomingEvents() {
   return searchEvents({});
 }
-
-const toCents = (price?: number) => (price === undefined ? undefined : Math.round(price * 100));
 
 /** Searches upcoming events only: past events can't be booked, so they are never listed. */
 export async function searchEvents(filters: SearchEventsInput) {
