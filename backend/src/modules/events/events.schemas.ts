@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { wholeNumberAtLeastOne } from '../../lib/schemas';
 
 export const CATEGORIES = ['concert', 'conference', 'sports', 'theatre'] as const;
 
@@ -50,3 +51,5 @@ export const searchEventsSchema = z
   });
 
 export type SearchEventsInput = z.infer<typeof searchEventsSchema>;
+
+export const addSeatsSchema = z.object({ seats: wholeNumberAtLeastOne('Seats') });

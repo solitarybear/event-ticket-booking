@@ -2,10 +2,10 @@ import { Router } from 'express';
 import { asyncHandler } from '../../lib/asyncHandler';
 import { requireAdmin, requireAuth } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
-import { createEventSchema, searchEventsSchema, updateEventSchema } from './events.schemas';
+import { addSeatsSchema, createEventSchema, searchEventsSchema, updateEventSchema } from './events.schemas';
 import * as eventsService from './events.service';
 import * as bookingsService from '../bookings/bookings.service';
-import { addSeatsSchema, bookTicketsSchema } from '../bookings/bookings.schemas';
+import { bookTicketsSchema } from '../bookings/bookings.schemas';
 
 export const eventsRouter = Router();
 
