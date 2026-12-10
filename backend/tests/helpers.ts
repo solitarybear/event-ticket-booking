@@ -39,3 +39,50 @@ export async function registerAdmin() {
 }
 
 export { prisma };
+
+const DAY = 24 * 60 * 60 * 1000;
+export const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString();
+
+let codeCounter = 0;
+export function eventPayload(overrides: Record<string, unknown> = {}) {
+  codeCounter += 1;
+  return {
+    code: `EVT-${codeCounter}`,
+    name: 'Rock Night',
+    venue: 'Arena Hall',
+    category: 'concert',
+    startsAt: inDays(10),
+    price: 49.99,
+    seatsAvailable: 100,
+    ...overrides,
+  };
+}
+
+/** Creates an event through the API as an admin and returns its JSON body. */
+export async function createEvent(adminToken: string, overrides: Record<string, unknown> = {}) {
+  const res = await request(app)
+    .post('/api/events')
+    .set('Authorization', `Bearer ${adminToken}`)
+    .send(eventPayload(overrides));
+  if (res.status !== 201) throw new Error(`createEvent failed: ${res.status} ${JSON.stringify(res.body)}`);
+  return res.body;
+}
+
+/**
+ * Inserts an event directly in the database. Used for states the API forbids
+ * creating, such as events that have already started.
+ */
+export async function insertEvent(overrides: Record<string, unknown> = {}) {
+  const { price, startsAt, ...rest } = eventPayload(overrides) as ReturnType<typeof eventPayload> & {
+    price: number;
+    startsAt: string;
+  };
+  return prisma.event.create({
+    data: {
+      ...(rest as { code: string; name: string; venue: string; category: never; seatsAvailable: number }),
+      priceCents: Math.round(price * 100),
+      startsAt: new Date(startsAt),
+    },
+  });
+}
+
