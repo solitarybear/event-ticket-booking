@@ -21,3 +21,27 @@ model User {
   createdAt    DateTime  @default(now())
 }
 
+
+// Lower-case values so the API and database share one spelling (no mapping layer).
+enum Category {
+  concert
+  conference
+  sports
+  theatre
+}
+
+model Event {
+  id             String   @id @default(uuid())
+  code           String   @unique
+  name           String
+  venue          String
+  category       Category
+  startsAt       DateTime
+  // Money as integer cents to avoid floating-point rounding errors.
+  priceCents     Int
+  seatsAvailable Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([startsAt])
+}
