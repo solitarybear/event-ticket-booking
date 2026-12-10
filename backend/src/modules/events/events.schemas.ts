@@ -14,8 +14,8 @@ export const createEventSchema = z.object({
   startsAt: z.coerce
     .date({ message: 'Must be a valid date and time' })
     .refine((d) => d.getTime() > Date.now(), 'Event must be in the future'),
-  price: z.number().min(0, 'Price cannot be negative').refine(hasAtMostTwoDecimals, 'Price can have at most 2 decimals'),
-  seatsAvailable: z.number().int('Seats must be a whole number').min(0, 'Seats cannot be negative'),
+  price: z.number({ message: 'Enter a price' }).min(0, 'Price cannot be negative').refine(hasAtMostTwoDecimals, 'Price can have at most 2 decimals'),
+  seatsAvailable: z.number({ message: 'Enter the number of seats' }).int('Seats must be a whole number').min(0, 'Seats cannot be negative'),
 });
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
