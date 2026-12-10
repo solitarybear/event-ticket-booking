@@ -18,3 +18,29 @@ export const createEventSchema = z.object({
 });
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
+
+/** Query strings arrive as text; blank values (e.g. an empty form field) mean "no filter". */
+const optionalQuery = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === '' ? undefined : v), schema.optional());
+
+export const searchEventsSchema = z
+  .object({
+    q: optionalQuery(z.string().trim()),
+    name: optionalQuery(z.string().trim()),
+    venue: optionalQuery(z.string().trim()),
+    category: optionalQuery(z.enum(CATEGORIES)),
+    from: optionalQuery(z.coerce.date({ message: 'Must be a valid date' })),
+    to: optionalQuery(z.coerce.date({ message: 'Must be a valid date' })),
+    minPrice: optionalQuery(z.coerce.number({ message: 'Must be a number' }).min(0, 'Price cannot be negative')),
+    maxPrice: optionalQuery(z.coerce.number({ message: 'Must be a number' }).min(0, 'Price cannot be negative')),
+  })
+  .refine((f) => f.minPrice === undefined || f.maxPrice === undefined || f.minPrice <= f.maxPrice, {
+    message: 'minPrice cannot be greater than maxPrice',
+    path: ['minPrice'],
+  })
+  .refine((f) => !f.from || !f.to || f.from <= f.to, {
+    message: 'from cannot be after to',
+    path: ['from'],
+  });
+
+export type SearchEventsInput = z.infer<typeof searchEventsSchema>;
