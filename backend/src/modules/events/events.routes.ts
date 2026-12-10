@@ -4,6 +4,8 @@ import { requireAdmin, requireAuth } from '../../middleware/auth';
 import { validate } from '../../middleware/validate';
 import { createEventSchema, searchEventsSchema, updateEventSchema } from './events.schemas';
 import * as eventsService from './events.service';
+import * as bookingsService from '../bookings/bookings.service';
+import { bookTicketsSchema } from '../bookings/bookings.schemas';
 
 export const eventsRouter = Router();
 
@@ -49,5 +51,13 @@ eventsRouter.delete(
   asyncHandler(async (req, res) => {
     await eventsService.deleteEvent(req.params.id);
     res.status(204).end();
+  }),
+);
+
+eventsRouter.post(
+  '/:id/book',
+  validate(bookTicketsSchema),
+  asyncHandler(async (req, res) => {
+    res.status(201).json(await bookingsService.bookTickets(req.user!.sub, req.params.id, req.body.tickets));
   }),
 );

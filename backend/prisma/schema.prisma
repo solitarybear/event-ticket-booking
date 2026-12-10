@@ -19,6 +19,7 @@ model User {
   passwordHash String
   role         Role      @default(USER)
   createdAt    DateTime  @default(now())
+  bookings     Booking[]
 }
 
 
@@ -42,6 +43,30 @@ model Event {
   seatsAvailable Int
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+  bookings       Booking[]
 
   @@index([startsAt])
+}
+
+enum BookingStatus {
+  confirmed
+  cancelled
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          String
+  // Cascade only happens for events with no confirmed bookings: the service blocks the rest.
+  event           Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId         String
+  tickets         Int
+  // Copied at booking time, so later price changes never alter what was paid.
+  totalPriceCents Int
+  status          BookingStatus @default(confirmed)
+  bookedAt        DateTime      @default(now())
+  cancelledAt     DateTime?
+
+  @@index([userId, bookedAt])
+  @@index([eventId, status])
 }
