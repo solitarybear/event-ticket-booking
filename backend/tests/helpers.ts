@@ -86,3 +86,15 @@ export async function insertEvent(overrides: Record<string, unknown> = {}) {
   });
 }
 
+
+/** Books tickets through the API and returns the raw response. */
+export function bookTickets(token: string, eventId: string, tickets: unknown) {
+  return request(app)
+    .post(`/api/events/${eventId}/book`)
+    .set('Authorization', `Bearer ${token}`)
+    .send({ tickets });
+}
+
+export async function seatsOf(eventId: string) {
+  return (await prisma.event.findUniqueOrThrow({ where: { id: eventId } })).seatsAvailable;
+}
