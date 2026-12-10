@@ -23,6 +23,7 @@ export function EventsPage() {
   const [events, setEvents] = useState<EventItem[] | null>(null);
   const [error, setError] = useState('');
   const [booked, setBooked] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const load = useCallback(async (filters: Form) => {
     setError('');
@@ -61,7 +62,23 @@ export function EventsPage() {
   return (
     <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
       <aside>
-        <form onSubmit={search} className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_0_var(--color-line)] lg:sticky lg:top-6" aria-label="Filter events">
+        {/* On small screens the filters fold away so events show first. */}
+        <Button
+          type="button"
+          variant="quiet"
+          className="w-full lg:hidden"
+          aria-expanded={filtersOpen}
+          aria-controls="event-filters"
+          onClick={() => setFiltersOpen(!filtersOpen)}
+        >
+          {filtersOpen ? 'Hide filters' : filtered ? 'Filters (on)' : 'Filters'}
+        </Button>
+        <form
+          id="event-filters"
+          onSubmit={search}
+          className={`${filtersOpen ? 'mt-3 block' : 'hidden'} space-y-3 rounded-2xl bg-white p-5 shadow-[0_1px_0_var(--color-line)] lg:sticky lg:top-6 lg:mt-0 lg:block`}
+          aria-label="Filter events"
+        >
           <h2 className="font-display text-lg font-bold">Find an event</h2>
           <TextField label="Name" type="search" placeholder="e.g. jazz" value={form.q} onChange={set('q')} />
           <TextField label="Venue" placeholder="e.g. Mumbai" value={form.venue} onChange={set('venue')} />

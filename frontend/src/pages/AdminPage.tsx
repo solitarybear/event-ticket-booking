@@ -125,7 +125,7 @@ export function AdminPage() {
 
       {!!events?.length && (
         <div className="overflow-x-auto rounded-2xl bg-white shadow-[0_1px_0_var(--color-line)]">
-          <table className="w-full min-w-[46rem] text-left text-sm">
+          <table className="w-full min-w-[52rem] text-left text-sm">
             <thead className="border-b border-line text-ink-soft">
               <tr>
                 <th className="px-4 py-3 font-medium">Event</th>
@@ -151,7 +151,7 @@ export function AdminPage() {
                   <td className="px-4 py-3 text-right whitespace-nowrap">{formatPrice(event.price)}</td>
                   <td className="px-4 py-3 text-right">{event.seatsAvailable}</td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-wrap justify-end gap-2">
+                    <div className="flex justify-end gap-2 whitespace-nowrap">
                       <AddSeats event={event} onAdded={load} />
                       <Button variant="quiet" onClick={() => setEditing({ mode: 'edit', event })}>
                         Edit
