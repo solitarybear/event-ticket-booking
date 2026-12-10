@@ -67,3 +67,13 @@ export async function searchEvents(filters: SearchEventsInput) {
   });
   return events.map(toEventDto);
 }
+
+/** Increments atomically, so seats added while bookings are in flight are never lost. */
+export async function addSeats(id: string, seats: number) {
+  try {
+    const event = await prisma.event.update({ where: { id }, data: { seatsAvailable: { increment: seats } } });
+    return toEventDto(event);
+  } catch (err) {
+    translateWriteError(err);
+  }
+}

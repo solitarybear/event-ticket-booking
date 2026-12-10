@@ -5,7 +5,7 @@ import { validate } from '../../middleware/validate';
 import { createEventSchema, searchEventsSchema, updateEventSchema } from './events.schemas';
 import * as eventsService from './events.service';
 import * as bookingsService from '../bookings/bookings.service';
-import { bookTicketsSchema } from '../bookings/bookings.schemas';
+import { addSeatsSchema, bookTicketsSchema } from '../bookings/bookings.schemas';
 
 export const eventsRouter = Router();
 
@@ -59,5 +59,14 @@ eventsRouter.post(
   validate(bookTicketsSchema),
   asyncHandler(async (req, res) => {
     res.status(201).json(await bookingsService.bookTickets(req.user!.sub, req.params.id, req.body.tickets));
+  }),
+);
+
+eventsRouter.post(
+  '/:id/add-seats',
+  requireAdmin,
+  validate(addSeatsSchema),
+  asyncHandler(async (req, res) => {
+    res.json(await eventsService.addSeats(req.params.id, req.body.seats));
   }),
 );
