@@ -10,7 +10,7 @@
     "test": "dotenv -e .env.test -- prisma migrate deploy && dotenv -e .env.test -- jest --runInBand",
     "test:coverage": "npm test -- --coverage",
     "prisma:migrate": "prisma migrate dev",
-    "seed": "ts-node-dev --transpile-only prisma/seed.ts"
+    "seed": "dotenv -e .env -- ts-node-dev --transpile-only prisma/seed.ts"
   },
   "license": "MIT",
   "dependencies": {
