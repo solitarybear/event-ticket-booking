@@ -15,5 +15,14 @@ describe('GET /api/health', () => {
     expect(res.status).toBe(404);
     expect(res.body.error).toMatch(/not found/i);
   });
-});
 
+  it('returns a JSON 400 for a malformed JSON body', async () => {
+    const res = await request(createApp())
+      .post('/api/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{"email": ');
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Malformed JSON body');
+  });
+});
