@@ -9,6 +9,13 @@ export const eventsRouter = Router();
 
 eventsRouter.use(requireAuth);
 
+eventsRouter.get(
+  '/',
+  asyncHandler(async (_req, res) => {
+    res.json(await eventsService.listUpcomingEvents());
+  }),
+);
+
 eventsRouter.post(
   '/',
   requireAdmin,

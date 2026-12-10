@@ -21,3 +21,11 @@ export async function createEvent({ price, ...input }: CreateEventInput) {
     throw err;
   }
 }
+
+export async function listUpcomingEvents() {
+  const events = await prisma.event.findMany({
+    where: { startsAt: { gt: new Date() } },
+    orderBy: { startsAt: 'asc' },
+  });
+  return events.map(toEventDto);
+}
