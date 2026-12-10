@@ -1,0 +1,20 @@
+import express from 'express';
+import cors from 'cors';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler';
+
+/** Builds the Express app without listening, so tests can drive it via Supertest. */
+export function createApp() {
+  const app = express();
+  app.use(cors({ origin: process.env.CORS_ORIGIN ?? '*' }));
+  app.use(express.json());
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}
+
