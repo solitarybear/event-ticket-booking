@@ -9,6 +9,7 @@ export default defineConfig({
   server: { proxy: { '/api': 'http://localhost:4000' } },
   test: {
     environment: 'jsdom',
+    globals: true,
     setupFiles: ['./src/test/setup.ts'],
     coverage: { include: ['src/**/*.{ts,tsx}'], exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.{ts,tsx}'] },
   },
