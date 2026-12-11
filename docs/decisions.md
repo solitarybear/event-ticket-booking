@@ -111,3 +111,10 @@ The server still enforces every rule, and the UI shows the server's error messag
 
 ### 21. TypeScript 5 and ts-jest 29, pinned
 TypeScript 7 doesn't expose the compiler API that ts-jest needs.
+
+## Landing page
+
+### 22. The landing page is static HTML, kept apart from the React app
+The page at `/welcome/` lives in `frontend/public/welcome` and is served as is, so it loads fast and needs no JavaScript from the app bundle. Its pictures are the app's real screens (event tickets, filters, My bookings, the admin table) drawn in HTML, not stock images.
+
+Only a first visit to `/` with no saved session goes there (one line in `main.tsx`). Deep links such as `/bookings` still go to the login page and return the user afterwards, and an expired session still lands on the login page.

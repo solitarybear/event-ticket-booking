@@ -14,10 +14,13 @@ A full-stack event ticket booking system, built test-first. People sign up, brow
 - **Booking:** choose how many tickets you want. The Book button is disabled when an event is sold out or has started. The server rejects bad ticket counts without touching the seat count, and it can't oversell, even when many people book at the same moment.
 - **My bookings:** every booking with its tickets, the total paid and its status. You can cancel up to the moment the event starts, and the seats go back on sale.
 - **Admin:** create, edit and delete events, and add seats. Event codes are unique. An event with confirmed bookings can't be deleted.
+- **Landing page:** a first visit to `/` without a session opens `/welcome/`, a static page that shows the app's own screens and leads to sign-up.
 
 The reasoning behind each of these choices is in [docs/decisions.md](docs/decisions.md).
 
 ## Screenshots
+
+![Landing page](docs/screenshots/landing.png)
 
 | Log in | My bookings |
 |---|---|
@@ -112,6 +115,7 @@ frontend/
     components/      tickets, forms, layout
     pages/           events, my bookings, admin, login, register
     lib/             booking rules and formatting
+  public/welcome/    static landing page (plain HTML and CSS, no build step)
 docs/                design decisions, screenshots, test reports
 ```
 
