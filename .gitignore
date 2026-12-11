@@ -10,3 +10,7 @@ coverage/
 *.bundle
 
 *.tsbuildinfo
+
+# design-skill working files (local Chrome profile, screenshots, deal history)
+frontend/.taste-skill/
+frontend/shots/

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stubs: tickets for concerts, talks, sport and plays</title>
+<meta name="description" content="Search upcoming events, book up to 10 seats at once and cancel any booking until the event starts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stubs: tickets for concerts, talks, sport and plays">
+<meta property="og:description" content="Book up to 10 seats at once and cancel until the event starts.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef1f4">
+<!-- <link rel="canonical" href="https://[the client's domain]/welcome/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eef1f4; --p-surface: #ffffff; --p-ink: #14213d; --p-muted: #4a5672;
+  --p-accent: #2b50d6; --p-accent-ink: #eef1f4; --p-action: #2b50d6; --p-action-ink: #eef1f4;
+  --p-inv-bg: #14213d; --p-inv-surface: #202e49; --p-inv-ink: #eef1f4; --p-inv-muted: #939bab;
+  --p-inv-accent: #eef1f4; --p-inv-accent-ink: #14213d; --p-inv-action: #eef1f4; --p-inv-action-ink: #14213d;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<!-- page CSS: only inside the visuals (Stubs' own interface, drawn as live HTML) and one --p-h per card group -->
+<style>
+  /* Stubs' ticket: the date on a yellow stub, the event, the price and its action */
+  .st { --stub: #ffd447; font-family: var(--font-text); color: var(--p-ink); }
+  .st-ticket { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 #d5dbe4; }
+  .st-stub { align-self: stretch; display: grid; place-content: center; text-align: center; background: var(--stub); border-right: 2px dashed #d5dbe4; padding: 12px 4px; line-height: 1.1; }
+  .st-stub b { font: 600 30px/1 var(--font-display); letter-spacing: -0.03em; }
+  .st-stub span { font-size: 13px; }
+  .st-body { padding: 12px 16px; min-width: 0; }
+  .st-body strong { display: block; font: 600 17px/1.25 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-body span { font-size: 13px; color: var(--p-muted); }
+  .st-buy { padding: 12px 16px; text-align: right; display: grid; gap: 6px; justify-items: end; }
+  .st-buy b { font: 600 18px/1 var(--font-display); }
+  .st-buy small { font-size: 13px; color: var(--p-muted); }
+  .st-btn { display: inline-block; background: var(--p-action); color: #fff; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 500; }
+  .st-del { font-size: 13px; color: #b42318; padding: 6px 4px; }
+  .st-sold { font-size: 13px; font-weight: 500; color: var(--p-muted); }
+  .close__word { line-height: 1.05; }
+  .q-frame { --ratio: 90%; margin-top: var(--s-5); }
+  @media (min-width: 640px) and (max-width: 1023px) { #booking .card .panel { --p-h: 380px; } }
+  @media (max-width: 1279px) { #admin .st-table th:last-child, #admin .st-table td:last-child { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #admin .st-table tbody tr:nth-child(n+4), .st-filters > .st-field:nth-child(2), .st-list > .st-ticket:nth-child(4) { display: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #admin .frame { --ratio: 0px; height: calc(100svh - 580px); min-height: 280px; } }
+  @media (max-width: 1023px) { .q-frame { --ratio: 32%; } #questions .faq__item--extra { display: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { }
+  @media (max-width: 639px) { .q-frame { --ratio: 52%; } .footer__lede { display: none; } .q-frame { --ratio: 64%; } }
+  .st-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--p-muted); }
+  .st-cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #2b50d6); }
+  .st-stack { display: grid; gap: 12px; }
+  /* the hero window: a column of tickets on the effect */
+  .hero__media .st-stack { position: absolute; left: 40px; right: 40px; top: 48px; }
+  /* the app frame: the filter column beside the open list */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .st-bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--u-line); font-size: 14px; }
+  .st-bar b { font: 600 16px var(--font-display); }
+  .st-filters { padding: 20px; display: grid; gap: 14px; }
+  .st-field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+  .st-input { border: 1px solid #d5dbe4; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 400; color: var(--p-ink); background: #fff; }
+  .st-input--ph { color: #8a94a8; }
+  .st-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st-list { padding: 20px; background: var(--p-bg); display: grid; gap: 12px; align-content: start; min-height: 100%; }
+  .st-done { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #e3f1ea; color: #1f7a4d; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+  /* feature panels */
+  #booking .panel { --p-h: 300px; }
+  .st-body .st-pill { display: inline-block; margin-bottom: 4px; }
+  .st-panel { position: absolute; left: 32px; right: 32px; top: 40px; }
+  .st-card { background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 0 #d5dbe4; display: grid; gap: 12px; }
+  .st-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+  .st-row + .st-row { border-top: 1px solid #e6eaf0; padding-top: 12px; }
+  .st-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .st-chip { border: 1px solid #d5dbe4; border-radius: 999px; padding: 5px 12px; font-size: 13px; background: #fff; }
+  .st-chip.is-on { background: var(--p-ink); color: #fff; border-color: var(--p-ink); }
+  .st-select { border: 1px solid #d5dbe4; border-radius: 8px; padding: 7px 12px; font-size: 14px; }
+  .st-pill { border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 500; background: #e3f1ea; color: #1f7a4d; }
+  /* the admin table on the dark band */
+  .st-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .st-table th { text-align: left; font-weight: 500; color: var(--p-muted); padding: 12px 16px; border-bottom: 1px solid #e6eaf0; }
+  .st-table td { padding: 14px 16px; border-bottom: 1px solid #e6eaf0; vertical-align: top; }
+  .st-table td small { display: block; color: var(--p-muted); font-size: 13px; }
+  .st-acts { display: flex; gap: 8px; justify-content: flex-end; }
+  .st-ghost { border: 1px solid #d5dbe4; border-radius: 8px; padding: 6px 12px; font-size: 13px; background: #fff; white-space: nowrap; }
+  .st-ghost--stop { color: #b42318; }
+  @media (min-width: 1024px) { #admin .frame { --ratio: 112%; } }
+  #admin .st-admin { position: absolute; left: 40px; right: 40px; top: 48px; background: #fff; border-radius: 14px; overflow: hidden; color: var(--p-ink); }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  }
+  @media (max-width: 639px) {
+    #booking .panel { --p-h: 180px; }
+    .hero__media .st-stack { left: 16px; right: 16px; top: 16px; }
+    .st-ticket { grid-template-columns: 60px minmax(0, 1fr); }
+    .st-buy { display: none; }
+    .app.ui { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; }
+    .hero__media .st-ticket:nth-child(n+3) { display: none; }
+    #admin .st-admin { left: 16px; right: 16px; }
+    #admin .frame { --ratio: 94%; }
+    #admin .st-table tbody tr:nth-child(n+4) { display: none; }
+    #admin .st-table th:nth-child(2), #admin .st-table td:nth-child(2) { display: none; }
+    .st-panel { left: 16px; right: 16px; top: 16px; }
+    #booking .stage > .st { --ax: 16px; --ay: 16px; }
+    #booking .stage > .at-rise { width: 300px !important; }
+    #admin .st-admin { left: 16px; top: 16px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-cards, close close-word, footer footer-dark, rhythm dark-band, buttons arrow, mark stack,
+           palette: the client's own colours (start.mjs brand: Stubs' paper ground, navy ink, cobalt action), type host,
+           lit ground sand, effect fluted-glass in the hero frame, card grounds silk-folds (#booking)
+     moments: liquid-type on the statement in #cancel (the one promise a ticket buyer checks before paying) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Stubs</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#events">Events <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#events">
+              <div class="panel" data-fx="silk-folds" data-fx-seed="31"><div class="stage stage--fade-br"><div class="at-corner st" style="--ax:24px;--ay:24px;width:420px"><div class="st-ticket"><div class="st-stub"><span>Fri</span><b>18</b><span>Dec</span></div><div class="st-body"><span class="st-cat" style="--dot:#e0458b">Concert</span><strong>Rock Night Live</strong><span>Arena Hall, Mumbai</span></div></div></div></div></div>
+              <span class="t-card">Upcoming events</span>
+              <span class="t-small muted">Every event still to come, soonest first</span>
+            </a>
+            <a class="menu-card span-4" href="#booking">
+              <div class="panel" data-fx="silk-folds" data-fx-seed="32"><div class="stage stage--fade-br"><div class="at-corner st" style="--ax:24px;--ay:24px;width:300px"><div class="st-card"><div class="st-row"><span>Tickets</span><span class="st-select">2</span></div><div class="st-row"><span>Total</span><b>₹1,198.00</b></div></div></div></div></div>
+              <span class="t-card">Booking</span>
+              <span class="t-small muted">Choose up to 10 seats and book in one click</span>
+            </a>
+            <a class="menu-card span-4" href="#admin">
+              <div class="panel" data-fx="silk-folds" data-fx-seed="33"><div class="stage stage--fade-br"><div class="at-corner st" style="--ax:24px;--ay:24px;width:300px"><div class="st-card"><div class="st-row"><span>Jazz by the Bay</span><b>23 seats</b></div><div class="st-row"><span class="st-ghost">+ 20 seats</span><span class="st-ghost">Edit</span></div></div></div></div></div>
+              <span class="t-card">Managing events</span>
+              <span class="t-small muted">Create, edit and delete events, add seats</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#booking">Booking</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cancel">Cancelling</a></div>
+      <div class="nav__item"><a class="nav__link" href="#admin">Admin</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/login">Sign in</a>
+      <a class="btn btn--primary" href="/register">Book tickets</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Tickets for concerts, talks, sport and plays</h1>
+        <p class="hero__lead">Search upcoming events by name, venue, date or price, book up to 10 seats at once, and cancel any booking until the event starts.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/register">Book tickets<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#events">See events</a></div>
+      </div>
+      <div class="hero__media span-6 start-7" data-fx="fluted-glass" data-fx-seed="11" role="img" aria-label="Stubs listing three upcoming events as tickets, with a confirmed booking for Hamlet">
+        <div class="st st-stack" aria-hidden="true">
+          <div class="st-ticket"><div class="st-stub"><span>Fri</span><b>18</b><span>Dec</span></div><div class="st-body"><span class="st-cat" style="--dot:#e0458b">Concert</span><strong>Rock Night Live</strong><span>Arena Hall, Mumbai · 7:00 pm</span></div><div class="st-buy"><b>₹1,499</b><span class="st-btn">Book</span></div></div>
+          <div class="st-ticket"><div class="st-stub"><span>Mon</span><b>21</b><span>Dec</span></div><div class="st-body"><span class="st-cat" style="--dot:#8a4fd8">Theatre</span><strong>Hamlet</strong><span>Prithvi Theatre, Mumbai · 8:00 pm</span></div><div class="st-buy"><b>₹599</b><span class="st-btn">Book</span></div></div>
+          <div class="st-ticket"><div class="st-stub"><span>Fri</span><b>25</b><span>Dec</span></div><div class="st-body"><span class="st-cat">Conference</span><strong>JavaScript Conf India</strong><span>Tech Park, Bengaluru · 9:00 am</span></div><div class="st-buy"><b>₹4,999</b><span class="st-btn">Book</span></div></div>
+          <div class="st-ticket"><div class="st-stub"><span>Mon</span><b>25</b><span>Jan</span></div><div class="st-body"><span class="st-cat">Conference</span><strong>AI Builders Summit</strong><span>Convention Centre, Hyderabad</span></div><div class="st-buy"><b>₹2,999</b><span class="st-sold">Sold out</span></div></div>
+        </div>
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Booked</span><span>2 tickets</span></div>
+          <div class="ly-float__title">Hamlet, Monday 8:00 pm, ₹1,198</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="events" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="events-h" class="span-5">Every upcoming event in one list</h2>
+        <p class="span-6 start-7">Filter by name, venue, category, dates or price. Past events never show, sold-out ones say so, and the soonest event is always first. <a class="link" href="/register">Create an account</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The Stubs events page: filters for name, venue, category, dates and price beside a list of upcoming concert tickets">
+        <div class="app__pane app__pane--list st">
+          <div class="st-bar"><b>Find an event</b></div>
+          <div class="st-filters">
+            <div class="st-field">Name<span class="st-input">jazz</span></div>
+            <div class="st-field">Venue<span class="st-input st-input--ph">e.g. Mumbai</span></div>
+            <div class="st-field">Category<span class="st-input">Concert</span></div>
+            <div class="st-two"><div class="st-field">From<span class="st-input">01 Jan 2027</span></div><div class="st-field">To<span class="st-input">31 Jan 2027</span></div></div>
+            <div class="st-two"><div class="st-field">Min ₹<span class="st-input st-input--ph">0</span></div><div class="st-field">Max ₹<span class="st-input">1,000</span></div></div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open st">
+          <div class="st-bar"><b>Upcoming events</b><span class="ui-spacer"></span><span class="muted">3 events</span></div>
+          <div class="st-list">
+            <div class="st-done"><span>Booked 2 tickets for Jazz by the Bay.</span><b>See my bookings</b></div>
+            <div class="st-ticket"><div class="st-stub"><span>Sun</span><b>10</b><span>Jan</span></div><div class="st-body"><span class="st-cat" style="--dot:#e0458b">Concert</span><strong>Jazz by the Bay</strong><span>Seaside Lawns, Goa · 6:00 pm</span></div><div class="st-buy"><b>₹999.00</b><small>21 seats left</small><span class="st-btn">Book</span></div></div>
+            <div class="st-ticket"><div class="st-stub"><span>Sat</span><b>16</b><span>Jan</span></div><div class="st-body"><span class="st-cat" style="--dot:#e0458b">Concert</span><strong>Jazz at the Fort</strong><span>Fort Grounds, Kochi · 7:30 pm</span></div><div class="st-buy"><b>₹749.00</b><small>140 seats left</small><span class="st-btn">Book</span></div></div>
+            <div class="st-ticket"><div class="st-stub"><span>Fri</span><b>29</b><span>Jan</span></div><div class="st-body"><span class="st-cat" style="--dot:#e0458b">Concert</span><strong>Late Night Jazz Trio</strong><span>Blue Room, Pune · 9:00 pm</span></div><div class="st-buy"><b>₹950.00</b><small>No seats left</small><span class="st-sold">Sold out</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="--h:2" aria-labelledby="booking-h">
+    <div class="wrap">
+        <div class="section-head">
+          <h2 id="booking-h">Booking that keeps its word. <span class="muted">Seats, prices and limits checked by the server.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Filters by date, venue and price</h3>
+            <p>Type part of a name or a city, pick a category and set a price range in rupees.</p>
+            <div class="panel" data-fx="silk-folds" data-fx-seed="21" role="img" aria-label="Filters with Concert chosen, January dates and a price range of 500 to 1,000 rupees">
+              <div class="stage stage--fade-b"><div class="st at-corner fit" aria-hidden="true"><div class="st-card">
+                <div class="st-row"><span>Category</span><span>Concert</span></div>
+                <div class="st-row"><span>Price</span><span>₹500 to ₹1,000</span></div>
+                <div class="st-row"><span>Dates</span><span>1 to 31 January</span></div>
+              </div></div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open m-nolift span-6">
+            <h3>Books up to 10 seats at once</h3>
+            <p>Choose the number of tickets and book. The list never offers more seats than are left.</p>
+            <div class="panel" data-fx="silk-folds" data-fx-seed="22" role="img" aria-label="Two tickets chosen for Hamlet, 118 seats left, total 1,198 rupees and a Book button">
+              <div class="stage stage--fade-b"><div class="st at-right" style="width:300px" aria-hidden="true"><div class="st-card">
+                <div class="st-row"><strong>Hamlet</strong><span class="muted">118 seats left</span></div>
+                <div class="st-row"><span>Tickets</span><span class="st-select">2</span></div>
+                <div class="st-row"><span>Total</span><b>₹1,198.00</b></div>
+                <span class="st-btn" style="text-align:center;padding:10px">Book</span>
+              </div></div></div>
+            </div>
+          </article>
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>Keeps the price you paid</h3>
+          <p>Your total is fixed when you book. A later price change never touches past bookings.</p>
+          <div class="panel" data-fx="silk-folds" data-fx-seed="23" role="img" aria-label="A confirmed booking of 2 tickets for 1,198 rupees while the event's price is now 799 rupees">
+            <div class="stage stage--fade-b"><div class="st at-corner" style="right:32px;--ay:56px" aria-hidden="true"><div class="st-ticket"><div class="st-stub"><span>Mon</span><b>21</b><span>Dec</span></div><div class="st-body"><span class="st-pill">Confirmed</span><strong>Hamlet, 2 tickets</strong><span>Price today ₹799.00 a ticket</span></div><div class="st-buy"><small>You paid</small><b>₹1,198.00</b></div></div></div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open m-nolift span-6">
+          <h3>One seat, one booking</h3>
+          <p>Each booking takes its seats in one step, so two people can never buy the last seat.</p>
+          <div class="panel" data-fx="silk-folds" data-fx-seed="24" role="img" aria-label="Twelve people book 5 tickets for the last 5 seats at once: one booking succeeds, the others are told the event is sold out">
+            <div class="stage stage--fade-b"><div class="st at-rise" style="width:340px;max-width:calc(86% - 24px);--ax:14%" aria-hidden="true"><div class="st-card">
+              <div class="st-row"><strong>Jazz by the Bay</strong><span class="muted">5 seats left</span></div>
+              <div class="st-row"><span>Meera, 5 tickets</span><span class="st-pill">Booked</span></div>
+              <div class="st-row"><span>11 others, same second</span><span class="st-sold">Sold out</span></div>
+            </div></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="cancel" data-moment="liquid-type" aria-labelledby="cancel-h">
+    <div class="wrap">
+      <h2 id="cancel-h" class="mo-lt__type">Cancellation until the event starts</h2>
+      <p class="t-lead">Cancelled seats go straight back on sale, and the booking stays in your list marked cancelled. Once the event begins, bookings are final.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="admin" aria-labelledby="admin-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="admin-h">Run every event from one table</h2>
+          <p class="t-lead">Admins create events, change details, add seats and delete events. An event with confirmed bookings can’t be deleted until they are cancelled.</p>
+          <p>Event codes are unique, so ROCK-NIGHT can only exist once.</p>
+          <p><a class="link" href="/login">Sign in as an admin</a></p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" data-visual role="img" aria-label="The admin table: four events with their dates, prices and seats, and buttons to add seats, edit and delete">
+          <div class="stage stage--fade-br"><div class="st st-admin" aria-hidden="true">
+            <table class="st-table">
+              <thead><tr><th>Event</th><th>When</th><th>Price</th><th>Seats</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><b>Rock Night Live</b><small>ROCK-NIGHT, Arena Hall</small></td><td>18 Dec</td><td>₹1,499</td><td>250</td><td><div class="st-acts"><span class="st-ghost">Add seats</span><span class="st-del">Delete</span></div></td></tr>
+                <tr><td><b>Hamlet</b><small>HAMLET, Prithvi Theatre</small></td><td>21 Dec</td><td>₹599</td><td>118</td><td><div class="st-acts"><span class="st-ghost">Add seats</span><span class="st-del">Delete</span></div></td></tr>
+                <tr><td><b>City Derby Final</b><small>DERBY-FINAL, National Stadium</small></td><td>1 Jan</td><td>₹899</td><td>1000</td><td><div class="st-acts"><span class="st-ghost">Add seats</span><span class="st-del">Delete</span></div></td></tr>
+                <tr><td><b>Jazz by the Bay</b><small>JAZZ-EVE, Seaside Lawns</small></td><td>10 Jan</td><td>₹999</td><td>23</td><td><div class="st-acts"><span class="st-ghost">Add seats</span><span class="st-del">Delete</span></div></td></tr>
+              </tbody>
+            </table>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="questions-h">Questions</h2>
+          <p>What people ask before their first booking.</p>
+          <div class="frame frame--lit q-frame" role="img" aria-label="My bookings in Stubs: confirmed bookings for Hamlet and City Derby Final, and a cancelled one for Rock Night Live">
+            <div class="stage stage--fade-b"><div class="st st-panel" aria-hidden="true"><div class="st-card">
+              <div class="st-row"><strong>My bookings</strong><span class="muted">3 bookings</span></div>
+              <div class="st-row"><span>Hamlet, 2 tickets, ₹1,198.00</span><span class="st-pill">Confirmed</span></div>
+              <div class="st-row"><span>Rock Night Live, 1 ticket</span><span class="st-sold">Cancelled</span></div>
+              <div class="st-row"><span>City Derby Final, 4 tickets</span><span class="st-pill">Confirmed</span></div>
+            </div></div></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Can I cancel a booking?</h3><p>Yes, any time before the event starts. Your seats go back on sale at once.</p></div>
+          <div class="faq__item"><h3>How many tickets can I book?</h3><p>Up to 10 in one booking, as long as that many seats are left.</p></div>
+          <div class="faq__item"><h3>What if the price changes after I book?</h3><p>Nothing changes for you. The total is fixed at the moment you book.</p></div>
+          <div class="faq__item"><h3>Which events are listed?</h3><p>Only upcoming concerts, conferences, sports and theatre. Past events drop off the list.</p></div>
+          <div class="faq__item faq__item--extra"><h3>Can I see my past bookings?</h3><p>Yes. My bookings lists every booking, newest first, cancelled ones included.</p></div>
+          <div class="faq__item"><h3>Does booking need an account?</h3><p>Yes. Sign up with your name, email and a password of 8 characters or more.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Book tickets for your next event</h2><p class="t-lead">Sign up with an email address and book in under a minute.</p></div>
+        <a class="btn btn--primary" href="/register">Book tickets<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Stubs</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Stubs</a>
+          <p class="footer__lede">Event tickets you can cancel.</p>
+        </div>
+        <div class="span-4 footer__col"><h3>Events</h3><ul><li><a href="#events">Upcoming events</a></li><li><a href="#booking">Booking</a></li><li><a href="#cancel">Cancelling</a></li><li><a href="#admin">Managing events</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Account</h3><ul><li><a href="/register">Create an account</a></li><li><a href="/login">Sign in</a></li><li><a href="/bookings">My bookings</a></li><li><a href="#questions">Questions</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Stubs</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
