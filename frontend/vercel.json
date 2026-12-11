@@ -1,0 +1,7 @@
+{
+  "redirects": [{ "source": "/welcome", "destination": "/welcome/", "permanent": true }],
+  "rewrites": [
+    { "source": "/welcome/", "destination": "/welcome/index.html" },
+    { "source": "/((?!welcome/|assets/).*)", "destination": "/index.html" }
+  ]
+}

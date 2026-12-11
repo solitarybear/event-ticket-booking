@@ -2,15 +2,19 @@
   "name": "event-booking-backend",
   "version": "1.0.0",
   "description": "REST API for the Event Ticket Booking System",
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "dotenv -e .env -- ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "start": "node dist/src/server.js",
     "test": "dotenv -e .env.test -- prisma migrate deploy && dotenv -e .env.test -- jest --runInBand",
     "test:coverage": "npm test -- --coverage",
     "prisma:migrate": "prisma migrate dev",
-    "seed": "dotenv -e .env -- ts-node-dev --transpile-only prisma/seed.ts"
+    "seed": "dotenv -e .env -- ts-node-dev --transpile-only prisma/seed.ts",
+    "start:prod": "prisma migrate deploy && node dist/prisma/seed.js && node dist/src/server.js"
   },
   "license": "MIT",
   "dependencies": {
@@ -38,4 +42,3 @@
     "typescript": "^5.9.3"
   }
 }
-
