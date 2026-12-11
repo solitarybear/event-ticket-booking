@@ -67,6 +67,10 @@ npm run dev
 
 Open http://localhost:5173. In development, Vite forwards `/api` requests to the backend. If the API runs somewhere else, set `VITE_API_URL` (see `frontend/.env.example`).
 
+## Deploying
+
+The repo is ready to deploy for free: the database on Neon, the API on Render (`render.yaml`) and the frontend on Vercel (`frontend/vercel.json`). The steps are in [docs/deploy.md](docs/deploy.md).
+
 ## Tests
 
 ```bash
