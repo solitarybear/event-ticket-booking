@@ -125,8 +125,6 @@ docs/                design decisions, screenshots, test reports
 
 ## My AI Usage
 
-> **Note to self, delete before submitting:** this section is a factual draft of how AI was used. Rewrite the reflection in your own words.
-
 **Tools:** Claude (Anthropic), through Claude Code in a cloud session and then the Claude desktop app on my machine.
 
 **How I used it:**
@@ -134,6 +132,14 @@ docs/                design decisions, screenshots, test reports
 - **Test-first development:** for each feature, Claude wrote the failing tests first, I reviewed them, and then it wrote the code to make them pass. These are the `test:` and `feat:` commit pairs in the history.
 - **Recovery:** the first cloud session's work was never pushed. Claude wrote a handoff file containing the full source, and a second session rebuilt the same commit history on my machine from it.
 - **Frontend:** Claude built the React pages and component tests, then checked the app in a browser and fixed issues it found there, such as the filters taking up the first screen on mobile.
-- **Commits:** every AI-assisted commit has Claude as a co-author.
+- **Landing page:** Claude built the public page at `/welcome/` with a design skill that checks layout, copy and speed in a headless browser, and fixed what those checks reported.
+- **Deployment:** Claude prepared the repo for free hosting (Neon, Render, Vercel) and wrote `docs/deploy.md`. I create the accounts and enter the secrets myself.
+- **Commits:** every AI-assisted commit has Claude as a co-author. I set the rules: commits only with my approval, every push confirmed by me, and no secrets, `.env` files or personal notes in the repo.
 
-**Reflection:** _(your own words: what sped you up, what you had to check or correct, and what you learned)_
+**Reflection:** AI made the biggest difference in speed. A full API and React app with 128 tests took a few days, and writing the tests first kept that speed safe: every feature arrived with a failing test I could read before any code existed.
+
+It still needed checking. Passing tests didn't prove everything worked. The backend's `npm start` pointed at the wrong file, and that only came out when we prepared the deployment. A type error in the Vite config also broke the production build while every test was green. I learned to run the real build and start commands early, not just the test suite.
+
+I also had to own the decisions AI can't make for me: which secrets stay off GitHub, what gets pushed and when, and entering passwords myself. The part I learned most from was the booking logic. A conditional update inside a transaction, with a test that fires 12 bookings at once, is a simple way to make sure seats are never oversold.
+
+I asked Claude to draft this reflection from our sessions, then checked it against what I actually did.
