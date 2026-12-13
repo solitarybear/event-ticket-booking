@@ -2,6 +2,8 @@
 
 A full-stack event ticket booking system, built test-first. People sign up, browse and search upcoming concerts, conferences, sports matches and plays, book tickets, and cancel bookings. Admins create, edit and delete events and add seats.
 
+**Live demo:** https://event-ticket-booking-tan.vercel.app (the API runs on Render's free plan, so the first request after a quiet spell can take up to a minute while it wakes up).
+
 - **Backend:** Node.js, TypeScript, Express, Prisma, PostgreSQL, JWT. Tested with Jest and Supertest against a real Postgres database.
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Router. Tested with Vitest and React Testing Library.
 
